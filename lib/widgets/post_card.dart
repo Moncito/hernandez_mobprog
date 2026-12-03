@@ -6,10 +6,10 @@ import 'package:hernandez_mobprog/widgets/custom_text.dart';
 import 'package:hernandez_mobprog/widgets/post_action_button.dart';
 import 'package:hernandez_mobprog/widgets/post_image.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final Post post;
 
-  const NewsFeedCard({super.key, required this.post});
+  const PostCard({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {

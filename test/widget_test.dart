@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hernandez_mobprog/constants.dart';
 import 'package:hernandez_mobprog/data/dummy_data.dart';
 import 'package:hernandez_mobprog/main.dart';
-import 'package:hernandez_mobprog/widgets/notification_card.dart';
+import 'package:hernandez_mobprog/widgets/custom_info.dart';
 
 Finder _appBarText(String text) =>
     find.descendant(of: find.byType(AppBar), matching: find.text(text));
@@ -36,10 +36,10 @@ void main() {
     await tester.tap(find.byIcon(Icons.notifications));
     await tester.pumpAndSettle();
     expect(_appBarText('Notifications'), findsOneWidget);
-    expect(find.byType(NotificationCard), findsWidgets);
+    expect(find.byType(CustomInfo), findsWidgets);
 
     await tester.tap(find.byIcon(Icons.person));
     await tester.pumpAndSettle();
-    expect(_appBarText('Profile'), findsOneWidget);
+    expect(_appBarText(profile.name), findsOneWidget);
   });
 }

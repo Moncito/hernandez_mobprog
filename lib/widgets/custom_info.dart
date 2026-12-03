@@ -4,10 +4,10 @@ import 'package:hernandez_mobprog/constants.dart';
 import 'package:hernandez_mobprog/models/notification_item.dart';
 import 'package:hernandez_mobprog/widgets/custom_text.dart';
 
-class NotificationCard extends StatelessWidget {
+class CustomInfo extends StatelessWidget {
   final NotificationItem notification;
 
-  const NotificationCard({super.key, required this.notification});
+  const CustomInfo({super.key, required this.notification});
 
   @override
   Widget build(BuildContext context) {

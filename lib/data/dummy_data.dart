@@ -1,5 +1,6 @@
 import 'package:hernandez_mobprog/models/notification_item.dart';
 import 'package:hernandez_mobprog/models/post.dart';
+import 'package:hernandez_mobprog/models/user_profile.dart';
 
 DateTime _ago({int minutes = 0, int hours = 0, int days = 0}) =>
     DateTime.now().subtract(Duration(minutes: minutes, hours: hours, days: days));
@@ -116,4 +117,24 @@ final List<NotificationItem> notifications = [
   NotificationItem(userName: 'Hope van Dyne', postTitle: 'Commented on a photo', description: '"Scott, stop."', date: _ago(days: 6), isRead: true),
   NotificationItem(userName: 'Nick Fury', postTitle: 'Invited you to an event', description: 'Avengers Initiative briefing', date: _ago(days: 8), isRead: true),
   NotificationItem(userName: 'Monciverse', postTitle: 'Welcome to Monciverse!', description: 'Complete your profile to get started', date: _ago(days: 25), isRead: true),
+];
+
+/// Owner of the Profile tab.
+const UserProfile profile = UserProfile(
+  name: 'Cyrus Robles',
+  fullName: 'Cyrus Rj Robles',
+  followers: 1000000,
+  following: 1,
+  avatarPath: 'assets/images/profile.jpg',
+  coverPath: 'https://picsum.photos/seed/monciverse-cover/800/450',
+);
+
+/// Posts on the profile wall.
+final List<Post> profilePosts = [
+  Post(
+    userName: 'Test',
+    content: 'Test',
+    date: _ago(hours: 3),
+    numOfLikes: 8,
+  ),
 ];

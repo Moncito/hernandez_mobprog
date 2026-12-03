@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hernandez_mobprog/constants.dart';
+import 'package:hernandez_mobprog/data/dummy_data.dart';
 import 'package:hernandez_mobprog/screens/newsfeed_screen.dart';
 import 'package:hernandez_mobprog/screens/notification_screen.dart';
 import 'package:hernandez_mobprog/screens/profile_screen.dart';
@@ -19,7 +20,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: one AppBar title per page
-  static const List<String> _titles = [appName, 'Notifications', 'Profile'];
+  // the Profile tab shows the profile owner's name
+  static final List<String> _titles = [appName, 'Notifications', profile.name];
 
   @override
   void dispose() {

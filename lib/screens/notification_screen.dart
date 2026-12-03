@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hernandez_mobprog/data/dummy_data.dart';
-import 'package:hernandez_mobprog/widgets/notification_card.dart';
+import 'package:hernandez_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -11,7 +11,7 @@ class NotificationScreen extends StatelessWidget {
       itemCount: notifications.length,
       separatorBuilder: (context, index) => const Divider(height: 1),
       itemBuilder: (context, index) =>
-          NotificationCard(notification: notifications[index]),
+          CustomInfo(notification: notifications[index]),
     );
   }
 }
