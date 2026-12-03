@@ -1,6 +1,6 @@
 # hernandez_mobprog
 
-Monciverse: a Facebook-style social media app built with Flutter and `flutter_screenutil` for Mobile Programming (Lab Activities 1A and 2A).
+Monciverse: a Facebook-style social media app built with Flutter and `flutter_screenutil` for Mobile Programming (Lab Activities 1A, 2A and 3A).
 
 **Student:** Moncito Glenn Hernandez · **Section:** INF248
 
@@ -9,24 +9,78 @@ Monciverse: a Facebook-style social media app built with Flutter and `flutter_sc
 ```
 lib/
 ├── data/
-│   └── dummy_data.dart           (10 posts, 20 notifications)
+│   └── dummy_data.dart           (posts, notifications, profile, About, photos)
 ├── models/
+│   ├── about_entry.dart          (Lab 3A)
 │   ├── notification_item.dart
-│   └── post.dart
+│   ├── post.dart
+│   └── user_profile.dart         (Lab 3A)
 ├── screens/
 │   ├── home_screen.dart
 │   ├── newsfeed_screen.dart
-│   ├── notification_screen.dart  (Lab 2A)
-│   └── profile_screen.dart       (Lab 2A, 3rd tab)
+│   ├── notification_screen.dart
+│   └── profile_screen.dart       (Lab 3A)
 ├── widgets/
+│   ├── app_image.dart            (Lab 3A: asset/network image with fallback)
+│   ├── custom_button.dart        (Lab 3A)
+│   ├── custom_info.dart          (Lab 3A: renamed from notification_card)
 │   ├── custom_text.dart
-│   ├── newsfeed_card.dart
-│   ├── notification_card.dart    (Lab 2A)
 │   ├── post_action_button.dart
+│   ├── post_card.dart            (Lab 3A: renamed from newsfeed_card)
 │   └── post_image.dart
-├── constants.dart                (color palette, app name, formatters)
+├── constants.dart
 └── main.dart
 ```
+
+---
+
+# Lab Activity 3A: Layout Widgets
+
+Branch: `hernandez_laboratory_3A`
+
+## Enhancements
+
+- **Base:** added `profile_screen.dart` and `custom_button.dart`, renamed `newsfeed_card` to `post_card` and `notification_card` to `custom_info`. The profile has a cover photo, profile picture, name, followers, Follow/Message buttons and Posts/About/Photos tabs.
+- **Enhancement 1: My name and asset/network images with fallback.** The profile shows **Moncito Glenn Hernandez**. A new `AppImage` widget loads an image from an asset path or a URL from the same field. When the value is empty, or the network image fails, it shows a fallback (initials for avatars, the crossed placeholder for post images). The newsfeed and notifications use it for every avatar and post image.
+- **Enhancement 2: Followers and following.** 2.4K followers and 487 following, from the `UserProfile` model. The Follow button switches to "Following" and adds 1 to the follower count.
+- **Enhancement 3: Wall posts with `post_card`.** The Posts tab reuses `PostCard` (formerly `newsfeed_card`) with a `ListView.builder` over my own posts.
+- **Enhancement 4: About tab.** Intro plus info rows (name, school, section, GitHub, and more), built by reusing `CustomInfo` (formerly `notification_card`).
+- **Enhancement 5: Photos tab with `GridView`.** `GridView.builder` with a 3-column `SliverGridDelegateWithFixedCrossAxisCount`, mixing asset and network photos; a broken link shows a fallback tile.
+
+## Lab Activity 3: Discussion
+
+**How did I integrate the widgets into another screen?**
+
+I built the cards as reusable widgets that only take data through their constructors, so another screen can use them without copying code:
+
+- `PostCard` (renamed from `newsfeed_card`) takes one `Post`. The newsfeed uses it for all posts, and the profile's Posts tab uses the exact same widget for my wall posts. The only difference is which list each screen passes in.
+- `CustomInfo` (renamed from `notification_card`) no longer depends on the notification model. It takes plain fields (`title`, `subtitle`, `description`, `footer`, `imagePath` or `icon`). The notification screen maps each notification into it, and the About tab uses it with an icon instead of an avatar. One widget, two screens.
+- `CustomButton` is used for both Follow (filled) and Message (outlined) with a `filled` flag and an optional icon.
+- `AppImage` / `AppAvatar` are used by every screen that shows a picture: post images, avatars, notification avatars, the cover photo and the photo grid.
+
+The profile itself is a `DefaultTabController` with a `NestedScrollView`: the cover, avatar, name, counts and buttons are the header, the `TabBar` is a pinned `SliverPersistentHeader`, and the `TabBarView` holds the three tabs. It is the third page of the home `PageView`, and the AppBar title changes to the profile name on that tab.
+
+**Challenges and how I addressed them**
+
+- *Renaming `newsfeed_card` and `notification_card` broke imports in several screens.* I renamed the files with `git mv`, then updated every import and class name, and ran `flutter analyze` until it reported no issues.
+- *`notification_card` was tied to the notification model,* so it could not be reused for the About tab. I changed it to accept simple fields and moved the mapping into `notification_screen.dart`.
+- *Asset and network images need different widgets (`Image.asset` vs `Image.network`), and an empty or broken value crashes or shows an error box.* `AppImage` checks whether the path starts with `http`, picks the right widget, and uses `errorBuilder` plus an empty-value check to show a fallback. `AppAvatar` shows the person's initials as its fallback.
+- *The profile header, a tab bar and scrolling tab contents together.* A plain `Column` with a `TabBarView` overflowed. `NestedScrollView` with a pinned tab bar lets the header scroll away while the tabs stay visible.
+- *The widget test could not find the tabs on the small default test screen, and the counts row overflowed with the wide test font.* I gave the test a phone-sized viewport and made the long texts in `PostCard` and `PostActionButton` flexible with ellipsis, so they also fit on narrow phones.
+
+## Output (Lab 3A)
+
+| Before: Posts | Before: About | Before: Photos |
+| --- | --- | --- |
+| ![](screenshots/lab3a/before_profile_posts.png) | ![](screenshots/lab3a/before_profile_about.png) | ![](screenshots/lab3a/before_profile_photos.png) |
+
+| After: Posts | After: About | After: Photos |
+| --- | --- | --- |
+| ![](screenshots/lab3a/after_profile_posts.png) | ![](screenshots/lab3a/after_profile_about.png) | ![](screenshots/lab3a/after_profile_photos.png) |
+
+| After: newsfeed (network image, initials fallback) | After: notifications (asset, network, fallback) |
+| --- | --- |
+| ![](screenshots/lab3a/after_feed2.png) | ![](screenshots/lab3a/after_notif.png) |
 
 ---
 

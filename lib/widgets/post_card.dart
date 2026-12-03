@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hernandez_mobprog/constants.dart';
+import 'package:hernandez_mobprog/data/dummy_data.dart';
 import 'package:hernandez_mobprog/models/post.dart';
+import 'package:hernandez_mobprog/widgets/app_image.dart';
 import 'package:hernandez_mobprog/widgets/custom_text.dart';
 import 'package:hernandez_mobprog/widgets/post_action_button.dart';
 import 'package:hernandez_mobprog/widgets/post_image.dart';
@@ -30,11 +32,7 @@ class PostCard extends StatelessWidget {
             // User Info
             Row(
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: fbLightPrimary,
-                  backgroundImage: AssetImage(post.avatarPath),
-                ),
+                AppAvatar(path: post.avatarPath, name: post.userName, radius: 20),
                 SizedBox(width: screenUtil10),
                 Expanded(
                   child: Column(
@@ -80,7 +78,7 @@ class PostCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(8)),
 
             // Enhancement 1: real image, placeholder, or none
-            if (post.imagePath != null)
+            if (post.imagePath?.isNotEmpty ?? false)
               PostImage(imagePath: post.imagePath!)
             else if (post.hasPlaceholder)
               const PostImagePlaceholder(),
@@ -98,9 +96,15 @@ class PostCard extends StatelessWidget {
                     Text(formatCount(post.numOfLikes)),
                   ],
                 ),
-                Text(
-                  '${_plural(post.numOfComments, 'Comment')} · '
-                  '${_plural(post.numOfShares, 'Share')}',
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    '${_plural(post.numOfComments, 'Comment')} · '
+                    '${_plural(post.numOfShares, 'Share')}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                  ),
                 ),
               ],
             ),
@@ -130,10 +134,7 @@ class PostCard extends StatelessWidget {
             // Comment Box
             Row(
               children: [
-                const CircleAvatar(
-                  radius: 12,
-                  backgroundImage: AssetImage('assets/images/profile.jpg'),
-                ),
+                AppAvatar(path: profile.avatarPath, name: profile.fullName, radius: 12),
                 Expanded(
                   child: Container(
                     margin: EdgeInsets.only(left: ScreenUtil().setWidth(8)),

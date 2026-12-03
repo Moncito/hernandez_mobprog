@@ -7,7 +7,8 @@ class Post {
   final int numOfComments;
   final int numOfShares;
 
-  /// Real image for the post. Takes priority over [hasPlaceholder].
+  /// Asset path or network URL of the post image. Takes priority over
+  /// [hasPlaceholder]. Empty or broken values fall back to the placeholder.
   final String? imagePath;
 
   /// Shows an empty image placeholder when the post has no real image.
@@ -17,7 +18,7 @@ class Post {
     required this.userName,
     required this.content,
     required this.date,
-    this.avatarPath = 'assets/images/profile.jpg',
+    this.avatarPath = '',
     this.numOfLikes = 0,
     this.numOfComments = 0,
     this.numOfShares = 0,

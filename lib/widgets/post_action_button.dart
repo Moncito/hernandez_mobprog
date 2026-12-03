@@ -26,10 +26,12 @@ class PostActionButton extends StatelessWidget {
             children: [
               Icon(icon, color: Colors.grey),
               const SizedBox(width: 5),
-              Text(
-                text,
-                style: const TextStyle(
-                  color: Colors.grey,
+              Flexible(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.grey),
                 ),
               ),
             ],

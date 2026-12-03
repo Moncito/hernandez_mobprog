@@ -11,7 +11,7 @@ class NotificationItem {
     required this.postTitle,
     required this.description,
     required this.date,
-    this.avatarPath = 'assets/images/profile.jpg',
+    this.avatarPath = '',
     this.isRead = false,
   });
 }

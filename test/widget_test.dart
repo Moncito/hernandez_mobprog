@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hernandez_mobprog/constants.dart';
 import 'package:hernandez_mobprog/data/dummy_data.dart';
 import 'package:hernandez_mobprog/main.dart';
+import 'package:hernandez_mobprog/widgets/app_image.dart';
 import 'package:hernandez_mobprog/widgets/custom_info.dart';
 
 Finder _appBarText(String text) =>
@@ -41,5 +42,35 @@ void main() {
     await tester.tap(find.byIcon(Icons.person));
     await tester.pumpAndSettle();
     expect(_appBarText(profile.name), findsOneWidget);
+  });
+
+  testWidgets('AppAvatar falls back to initials when the path is empty',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(body: AppAvatar(path: '', name: 'Moncito Hernandez')),
+    ));
+    expect(find.text('MH'), findsOneWidget);
+  });
+
+  testWidgets('Profile shows my name, About entries and the photo grid',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MainApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Moncito Glenn Hernandez'), findsWidgets);
+
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+    expect(find.text('Studies at National University'), findsOneWidget);
+
+    await tester.tap(find.text('Photos'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GridView), findsOneWidget);
   });
 }

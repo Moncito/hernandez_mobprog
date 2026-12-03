@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:hernandez_mobprog/constants.dart';
 import 'package:hernandez_mobprog/data/dummy_data.dart';
 import 'package:hernandez_mobprog/widgets/custom_info.dart';
 
@@ -10,8 +11,17 @@ class NotificationScreen extends StatelessWidget {
     return ListView.separated(
       itemCount: notifications.length,
       separatorBuilder: (context, index) => const Divider(height: 1),
-      itemBuilder: (context, index) =>
-          CustomInfo(notification: notifications[index]),
+      itemBuilder: (context, index) {
+        final n = notifications[index];
+        return CustomInfo(
+          title: n.userName,
+          subtitle: n.postTitle,
+          description: n.description,
+          footer: formatDate(n.date),
+          imagePath: n.avatarPath,
+          highlighted: !n.isRead,
+        );
+      },
     );
   }
 }

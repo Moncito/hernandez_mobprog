@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hernandez_mobprog/constants.dart';
+import 'package:hernandez_mobprog/widgets/app_image.dart';
 
 class PostImage extends StatelessWidget {
   final String imagePath;
@@ -13,11 +14,12 @@ class PostImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
-      child: Image.asset(
-        imagePath,
+      // asset or network image; empty/broken path falls back to the placeholder
+      child: AppImage(
+        path: imagePath,
         width: double.infinity,
         height: 250,
-        fit: BoxFit.cover,
+        fallback: const PostImagePlaceholder(),
       ),
     );
   }
