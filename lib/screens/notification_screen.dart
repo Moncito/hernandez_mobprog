@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hernandez_mobprog/constants.dart';
 import 'package:hernandez_mobprog/data/dummy_data.dart';
+import 'package:hernandez_mobprog/screens/detail_screen.dart';
 import 'package:hernandez_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -20,6 +21,7 @@ class NotificationScreen extends StatelessWidget {
           footer: formatDate(n.date),
           imagePath: n.avatarPath,
           highlighted: !n.isRead,
+          onTap: () => DetailScreen.open(context, n.toPost()),
         );
       },
     );

@@ -7,6 +7,7 @@ import 'package:hernandez_mobprog/widgets/custom_text.dart';
 /// Reusable info row. Used for notifications and for the About tab.
 /// Shows an [icon] when given, otherwise the avatar from [imagePath]
 /// (asset or network, with an initials fallback).
+/// [onTap] makes the row clickable (null = not clickable, like the About tab).
 class CustomInfo extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -16,6 +17,7 @@ class CustomInfo extends StatelessWidget {
   final IconData? icon;
   final bool highlighted;
   final bool showMenu;
+  final VoidCallback? onTap;
 
   const CustomInfo({
     super.key,
@@ -27,6 +29,7 @@ class CustomInfo extends StatelessWidget {
     this.icon,
     this.highlighted = false,
     this.showMenu = true,
+    this.onTap,
   });
 
   @override
@@ -39,12 +42,14 @@ class CustomInfo extends StatelessWidget {
           )
         : AppAvatar(path: imagePath, name: title, radius: 25);
 
-    return Container(
+    return Material(
       // Unread notifications get a light highlight, like Facebook.
+      // Material (not a colored Container) keeps the tap ripple visible.
       color: highlighted
           ? fbLightPrimary.withValues(alpha: 0.25)
           : Colors.transparent,
       child: ListTile(
+        onTap: onTap,
         contentPadding: EdgeInsets.symmetric(
           horizontal: ScreenUtil().setWidth(15),
           vertical: ScreenUtil().setHeight(5),
