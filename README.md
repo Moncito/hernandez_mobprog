@@ -1,6 +1,6 @@
 # hernandez_mobprog
 
-Monciverse: a Facebook-style social media app built with Flutter and `flutter_screenutil` for Mobile Programming (Lab Activities 1A, 2A and 3A).
+Monciverse: a Facebook-style social media app built with Flutter and `flutter_screenutil` for Mobile Programming (Lab Activities 1A, 2A, 3A and 4A).
 
 **Student:** Moncito Glenn Hernandez · **Section:** INF248
 
@@ -16,6 +16,7 @@ lib/
 │   ├── post.dart
 │   └── user_profile.dart         (Lab 3A)
 ├── screens/
+│   ├── detail_screen.dart        (Lab 4A)
 │   ├── home_screen.dart
 │   ├── newsfeed_screen.dart
 │   ├── notification_screen.dart
@@ -31,6 +32,45 @@ lib/
 ├── constants.dart
 └── main.dart
 ```
+
+---
+
+# Lab Activity 4A: Interactive Widgets
+
+Branch: `hernandez_laboratory_4A`
+
+## Enhancements
+
+- **Base:** added `detail_screen.dart`, a full view of one post (image, author, date, Like/Comment/Share). Tapping a notification (`CustomInfo`) opens it. `CustomInfo` got an optional `onTap`, so the About tab rows stay non-clickable while notifications navigate.
+- **Enhancement 1: Clickable `PostCard`.** Every post card (newsfeed and the profile's Posts tab) opens the same `DetailScreen`, like a notification does. Navigation lives in one place, `DetailScreen.open(context, post)`, which both widgets call.
+- **Enhancement 2: Notification icon as image.** Notifications show the user's picture (asset or network). When there is no picture, or the link is broken, they show a person icon instead of initials. `AppAvatar` got a `fallbackIcon` option for this; the detail screen uses it too.
+- **Enhancement 3: Like counter on `DetailScreen`.** `DetailScreen` is now a `StatefulWidget`. Every click on the like button calls `setState` and adds 1 to the count; the button turns filled and highlighted once liked.
+
+## Lab Activity 4: Discussion
+
+**How did I make the widgets interactive and reusable?**
+
+- One `DetailScreen` takes a `Post`, and every entry point reuses it. A `NotificationItem` turns into a `Post` with `toPost()`, so notifications and post cards open the exact same screen without duplicate code.
+- `DetailScreen.open(context, post)` holds the `Navigator.push` call. `PostCard` and `NotificationScreen` both call it, so changing the transition later is a one-line edit.
+- `CustomInfo` takes an `onTap` callback instead of building the route itself. The notification screen passes navigation; the About tab passes nothing, so those rows are not clickable.
+- The like count is state that changes on screen, so the detail screen became a `StatefulWidget`. The count starts from `post.numOfLikes` and goes up by one on each click with `setState`.
+
+**Challenges and how I addressed them**
+
+- *Tapping a notification printed "ListTile background color or ink splashes may be invisible".* The unread highlight was a colored `Container` around the `ListTile`, which hides the ripple. I swapped it for a `Material` with the same color.
+- *Making the whole post card clickable without losing the rounded corners.* I wrapped the card content in an `InkWell` and set `clipBehavior: Clip.antiAlias` on the `Card`, so the ripple stays inside the card.
+- *Notifications had no picture or like count to show on the detail screen.* I added `imagePath` and `numOfLikes` to `NotificationItem` and filled them in the dummy data.
+- *The widget test tapped the Profile tab by its person icon,* but notifications now show person icons too. I scoped the finder to the `BottomNavigationBar`, and added tests for opening the detail screen and the like counter (7 tests pass).
+
+## Output (Lab 4A)
+
+| Before: Notifications | Before: tap post (nothing) | Before: Like x3 (stays 3000) |
+| --- | --- | --- |
+| ![](screenshots/lab4a/before_notif.png) | ![](screenshots/lab4a/before_feed_tap.png) | ![](screenshots/lab4a/before_detail_liked.png) |
+
+| After: Notifications (person icon) | After: tap post opens detail | After: Like x3 (3003) |
+| --- | --- | --- |
+| ![](screenshots/lab4a/after_notif.png) | ![](screenshots/lab4a/after_feed_tap.png) | ![](screenshots/lab4a/after_detail_liked.png) |
 
 ---
 
