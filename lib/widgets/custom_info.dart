@@ -40,7 +40,14 @@ class CustomInfo extends StatelessWidget {
             backgroundColor: fbLightPrimary.withValues(alpha: 0.5),
             child: Icon(icon, color: fbSecondary),
           )
-        : AppAvatar(path: imagePath, name: title, radius: 25);
+        // Enhancement 2: picture as the icon, person icon if there is no
+        // picture (or it fails to load)
+        : AppAvatar(
+            path: imagePath,
+            name: title,
+            radius: 25,
+            fallbackIcon: Icons.person,
+          );
 
     return Material(
       // Unread notifications get a light highlight, like Facebook.

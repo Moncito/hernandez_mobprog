@@ -57,17 +57,20 @@ class AppImage extends StatelessWidget {
 }
 
 /// Round profile picture that accepts an asset or network path.
-/// Shows the user's initials when there is no picture.
+/// Shows the user's initials when there is no picture, or [fallbackIcon]
+/// when one is given.
 class AppAvatar extends StatelessWidget {
   final String? path;
   final String name;
   final double radius;
+  final IconData? fallbackIcon;
 
   const AppAvatar({
     super.key,
     required this.path,
     required this.name,
     this.radius = 20,
+    this.fallbackIcon,
   });
 
   String get _initials {
@@ -83,16 +86,18 @@ class AppAvatar extends StatelessWidget {
     final fallback = Container(
       width: radius * 2,
       height: radius * 2,
-      color: fbSecondary,
+      color: fallbackIcon != null ? fbLightPrimary : fbSecondary,
       alignment: Alignment.center,
-      child: Text(
-        _initials,
-        style: TextStyle(
-          color: fbTextColorWhite,
-          fontWeight: FontWeight.bold,
-          fontSize: radius * 0.7,
-        ),
-      ),
+      child: fallbackIcon != null
+          ? Icon(fallbackIcon, color: fbSecondary, size: radius * 1.2)
+          : Text(
+              _initials,
+              style: TextStyle(
+                color: fbTextColorWhite,
+                fontWeight: FontWeight.bold,
+                fontSize: radius * 0.7,
+              ),
+            ),
     );
 
     return ClipOval(

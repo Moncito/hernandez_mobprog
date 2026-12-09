@@ -6,7 +6,7 @@ import 'package:hernandez_mobprog/widgets/app_image.dart';
 import 'package:hernandez_mobprog/widgets/custom_text.dart';
 
 /// Full view of a single post.
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   final Post post;
 
   const DetailScreen({super.key, required this.post});
@@ -21,7 +21,24 @@ class DetailScreen extends StatelessWidget {
   }
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  // Enhancement 3: the like count lives in the state so it can change
+  late int _numOfLikes = widget.post.numOfLikes;
+  bool _liked = false;
+
+  void _like() {
+    setState(() {
+      _numOfLikes++;
+      _liked = true;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final Post post = widget.post;
     final String imagePath = post.imagePath ?? '';
 
     return Scaffold(
@@ -47,47 +64,63 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    post.avatarPath.isEmpty
-                        ? const Icon(Icons.person)
-                        : AppAvatar(
-                            path: post.avatarPath,
-                            name: post.userName,
-                            radius: ScreenUtil().setWidth(20),
-                          ),
-                    SizedBox(width: ScreenUtil().setWidth(10)),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomText(
-                          text: post.userName,
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            CustomText(
-                              text: formatDate(post.date),
-                              fontSize: ScreenUtil().setSp(15),
-                              color: Colors.grey,
-                            ),
-                            SizedBox(width: ScreenUtil().setWidth(3)),
-                            Icon(
-                              Icons.public,
-                              color: Colors.grey,
-                              size: ScreenUtil().setSp(18),
-                            ),
-                          ],
-                        ),
-                      ],
+                    // Enhancement 2: picture, or person icon if none
+                    AppAvatar(
+                      path: post.avatarPath,
+                      name: post.userName,
+                      radius: ScreenUtil().setWidth(20),
+                      fallbackIcon: Icons.person,
                     ),
-                    const Spacer(),
+                    SizedBox(width: ScreenUtil().setWidth(10)),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: post.userName,
+                            fontSize: ScreenUtil().setSp(15),
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              CustomText(
+                                text: formatDate(post.date),
+                                fontSize: ScreenUtil().setSp(15),
+                                color: Colors.grey,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(3)),
+                              Icon(
+                                Icons.public,
+                                color: Colors.grey,
+                                size: ScreenUtil().setSp(18),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                     const Icon(Icons.more_horiz, color: Colors.grey),
                   ],
                 ),
               ),
+              if (post.content.isNotEmpty)
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.fromLTRB(
+                    ScreenUtil().setWidth(20),
+                    ScreenUtil().setHeight(12),
+                    ScreenUtil().setWidth(20),
+                    0,
+                  ),
+                  child: CustomText(
+                    text: post.content,
+                    fontSize: ScreenUtil().setSp(14),
+                    color: fbDarkPrimary,
+                  ),
+                ),
               SizedBox(height: ScreenUtil().setHeight(15)),
               const Divider(),
               Container(
@@ -97,19 +130,29 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
+                    // Enhancement 3: every click adds one like
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: _like,
+                      style: TextButton.styleFrom(
+                        side: BorderSide(
+                          color: _liked ? fbPrimary : Colors.transparent,
+                          width: 2,
+                        ),
+                      ),
                       icon: Icon(
-                        Icons.thumb_up_alt_outlined,
-                        color: fbDarkPrimary,
+                        _liked ? Icons.thumb_up : Icons.thumb_up_alt_outlined,
+                        color: _liked ? fbPrimary : fbDarkPrimary,
                         size: ScreenUtil().setSp(20),
                       ),
                       label: CustomText(
-                        text: (post.numOfLikes == 0)
+                        text: (_numOfLikes == 0)
                             ? 'Like'
-                            : post.numOfLikes.toString(),
+                            : _numOfLikes.toString(),
                         fontSize: ScreenUtil().setSp(12),
-                        color: fbDarkPrimary,
+                        color: _liked ? fbPrimary : fbDarkPrimary,
+                        fontWeight: _liked
+                            ? FontWeight.bold
+                            : FontWeight.normal,
                       ),
                     ),
                     TextButton.icon(
